@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu me amas?</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background: #000;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #pantalla1, #pantalla2, #pantalla3 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s;
+  }
+
+  #pantalla2, #pantalla3 { opacity: 0; pointer-events: none; }
+
+  /* Ventana estilo Windows */
+  .ventana {
+    border: 2px solid #fff;
+    background: #000;
+    box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff;
+    width: 400px;
+  }
+
+  .barra-titulo {
+    background: #fff;
+    color: #000;
+    padding: 5px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  .botones-ventana {
+    display: flex;
+    gap: 4px;
+  }
+
+  .boton-ventana {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #000;
+    background: #000;
+  }
+
+  .contenido-ventana {
+    padding: 30px;
+    text-align: center;
+  }
+
+  .pregunta {
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+  }
+
+  .botones {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .btn {
+    border: 2px solid #fff;
+    color: #fff;
+    background: #000;
+    padding: 8px 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+  }
+
+  .btn:hover {
+    background: #fff;
+    color: #000;
+  }
+
+  .contenedor-corazon {
+    position: relative;
+    text-align: center;
+  }
+
+  .corazon {
+    width: 150px;
+    height: 150px;
+    background: #ff00ff;
+    position: relative;
+    transform: rotate(45deg);
+    margin: 0 auto;
+    box-shadow: 0 0 50px #ff00ff, 0 0 100px #ff00ff, 0 0 150px #ff00ff;
+    animation: latido 1s infinite;
+  }
+
+  .corazon:before, .corazon:after {
+    content: '';
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    border-radius: 50%;
+    background: #ff00ff;
+    box-shadow: 0 0 50px #ff00ff, 0 0 100px #ff00ff;
+  }
+
+  .corazon:before { top: -75px; left: 0; }
+  .corazon:after { left: -75px; top: 0; }
+
+  @keyframes latido {
+    0%, 100% { transform: rotate(45deg) scale(1); }
+    50% { transform: rotate(45deg) scale(1.1); }
+  }
+
+  .texto-love {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ff00ff;
+    font-size: 3.5rem;
+    font-weight: bold;
+    text-shadow: 0 0 30px #ff00ff, 0 0 60px #ff00ff, 0 0 90px #ff00ff;
+    animation: brillo 1.5s infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes brillo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+
+  .lluvia-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .te-amo-lluvia {
+    position: absolute;
+    color: #ff00ff;
+    font-size: 1rem;
+    font-weight: bold;
+    animation: caer linear forwards;
+    opacity: 0.5;
+    white-space: nowrap;
+  }
+
+  @keyframes caer {
+    0% { transform: translateY(-100vh); opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  .mensaje-triste {
+    color: #fff;
+    font-size: 6rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div id="pantalla1">
+  <div class="ventana">
+    <div class="barra-titulo">
+      <span>Tu me amas?</span>
+      <div class="botones-ventana">
+        <div class="boton-ventana"></div>
+        <div class="boton-ventana"></div>
+        <div class="boton-ventana"></div>
+      </div>
+    </div>
+    <div class="contenido-ventana">
+      <div class="pregunta">Tu me amas?</div>
+      <div class="botones">
+        <button class="btn" onclick="mostrarSi()">Si</button>
+        <button class="btn" onclick="mostrarNo()">No</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pantalla2">
+  <div class="lluvia-container" id="lluvia"></div>
+  <div class="contenedor-corazon">
+    <div class="texto-love">Te amo</div>
+    <div class="corazon"></div>
+  </div>
+</div>
+
+<div id="pantalla3">
+  <div class="mensaje-triste">:(</div>
+</div>
+
+<script>
+  function mostrarSi() {
+    document.getElementById('pantalla1').style.opacity = '0';
+    document.getElementById('pantalla1').style.pointerEvents = 'none';
+    document.getElementById('pantalla2').style.opacity = '1';
+    document.getElementById('pantalla2').style.pointerEvents = 'all';
+    crearLluviaTeAmo();
+  }
+
+  function mostrarNo() {
+    document.getElementById('pantalla1').style.opacity = '0';
+    document.getElementById('pantalla1').style.pointerEvents = 'none';
+    document.getElementById('pantalla3').style.opacity = '1';
+    document.getElementById('pantalla3').style.pointerEvents = 'all';
+  }
+
+  function crearLluviaTeAmo() {
+    const container = document.getElementById('lluvia');
+    const columnas = 20;
+    const anchoColumna = 100 / columnas;
+    
+    // Crear columnas llenas
+    setInterval(() => {
+      for(let i = 0; i < columnas; i++) {
+        const texto = document.createElement('div');
+        texto.className = 'te-amo-lluvia';
+        texto.textContent = 'Te amo';
+        texto.style.left = (i * anchoColumna) + 'vw';
+        texto.style.animationDuration = 3 + Math.random() * 2 + 's';
+        container.appendChild(texto);
+        setTimeout(() => texto.remove(), 5000);
+      }
+    }, 150);
+  }
+</script>
+
+</body>
+</html>
